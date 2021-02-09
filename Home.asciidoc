@@ -1,12 +1,13 @@
 * *Todo App Documentation*
 
-This is a Todo app where you can add a list of items you intend to accomplish. The app also allows editing of the already added todo items. This can be achieved by clicking on the Todo item and the making the necessary change, after that you hit enter and your change reflects.  A todo item can be removed from the Todo app by clicking on the “X” sign on the left of it
+This is a Todo app where you can add a list of items you intend to accomplish. The app also allows editing of the already added todo items. This can be achieved by clicking on the Todo item and then making the necessary change, after that you hit enter and your change reflects.  A todo item can be removed from the Todo app by clicking on the “X” sign on the left of it
 
 The ability to mark an item complete is lacking and needs to be added. We can also persist the data of our todo items in a real database in future.
-Technologies used
 
-In this app HTML is used as the markup language, CSS used for styling, and JavaScript handles all the logic of the App. The application has implemented a MVC (Model View Controller) architecture. Jasmine framework has also been used for testing.
-*** 
+** *Technologies used in this app 
+
+HTML is used as the markup language, CSS used for styling, and JavaScript handles all the logic of the App. The application has implemented a MVC (Model View Controller) architecture. Jasmine framework has also been used for testing.
+
 ** *Files of the App*
 
 *** JavaScript files
@@ -15,11 +16,11 @@ Since the app is using an MVC architecture we have several files which accomplis
 
 *App.js*
 
-This will create a brand new Todo list.  Here a new storage is created, model, view, template, and controller are initialized.
+This will create a brand new Todo list.  Here new storage is created. Model, view, template, and controller are initialized.
 
 *Controller.js*
 
-As the name suggests, this is the controller of our app. In the MVC architecture the controller acts as the messenger between the model and the view. It takes input from the view, manipulates it with the model and then gives the manipulated data to the view for rendering. The todo app’s controller.js does exactly this. In its constructor it takes the model and the view as constructors.
+As the name suggests, this is the controller of our app. In the MVC architecture, the controller acts as the messenger between the model and the view. It takes input from the view, manipulates it with the model and then gives the manipulated data to the view for rendering. The todo app’s controller.js does exactly this. In its constructor, it takes the model and the view as parameters.
 
 *Model.js*
 
@@ -27,11 +28,11 @@ This one acts as the model. The model in the MVC architecture deals with all dat
 
 *Store.js*
 
-In this app, store.js create a mock database using local storage. It provides some function a we would find in a real database. With store.js you can find an entry, findAll entries, save an entry, remove an entry and also drop the whole database.
+In this app, store.js creates a mock database using local storage. It provides some function we would find in a real database. With store.js you can find an entry, findAll entries, save an entry, remove an entry and also drop the whole database.
 
 *View.js*
 
-This one acts as the view. in the MVC architecture the view handles all the logic of the UI. In this Todo app, with the help of helper.js and template.js, it renders the input box, the list containing the Todo items, and the buttons for manipulating the Todo items.
+This one acts as the view. in the MVC architecture, the view handles all the logic of the UI. In this Todo app, with the help of helper.js and template.js, it renders the input box, the list containing the Todo items, and the buttons for manipulating the Todo items.
 
 *Helpers.js*
 
@@ -39,7 +40,7 @@ This one contains the functions which are frequently used in the application.
 
 *Template.js*
 
-View.js uses this file when doing a repetitive rendering task. For example, when create a todo item the app uses a template and only changes a few variables. These variables include id, title, completed and checked.
+View.js uses this file when doing a repetitive rendering task. For example, when creating a todo item the app uses a template and only changes a few variables. These variables include id, title, completed and checked.
 
 *** HTML Files
 
@@ -49,7 +50,7 @@ This contains all the HTML code for the Todo app
 
 *** Test Files
 
-In the test folder, controllerSpec.js has the tests for our app written using the jasmine testing framework. specRunner.html runs the tests. If you are using the source code for the first time you will have to run “npm install” form jasmine to work.
+In the test folder, controllerSpec.js has the tests for our app written using the Jasmine testing framework. specRunner.html runs the tests. If you are using the source code for the first time you will have to run “npm install” form jasmine to work.
 
 ** Performance audit of the Todo app as compared to a competitor’s app
 
@@ -118,11 +119,11 @@ Largest Contentful Paint	0.75ms
 
 Cumulative Layout Shift	0.006ms
 
-Our to do app has this high performance compared to the competitor’s app because it has only basic functionality. The competitor’s app also has lots of third-party JavaScript which is the main culprit for this low performance. Ways in which the competitor’s app can be improved can be used to avoid such a low performance when we scale ours. 
+Our to-do app has this high performance compared to the competitor’s app because it has only basic functionality. The competitor’s app also has lots of third-party JavaScript which is the main culprit for this low performance. Ways in which the competitor’s app can be improved can be used to avoid such a low performance when we scale ours. 
 
 The high scripting time (80936ms) of competitor’s app from table 1 is directly caused by third-party scripts hence the high time to interactive as seen in table 3. Time to interactive is the amount of time it takes for the page to become fully interactive. In other words, for the browsers main thread to finish its work. This can be solved by deferring the load of some non-critical scripts. Non-critical scripts are those the user does not need to start interacting with the app.
 
-Some of the non-critical scripts in our competitors like, GoogleDoubleClickAd, which blocks rendering by 1838ms can be delayed from loading as much as it is necessary since it is concerned with showing ads. Other Google plugins and other plugins from social media sites can also have a deferred load.
+Some of the non-critical scripts in our competitor's app like, GoogleDoubleClickAd, which blocks rendering by 1838ms can be delayed from loading as much as it is necessary since it is concerned with showing ads. Other Google plugins and other plugins from social media sites can also have a deferred load.
 This will minimize the browser main threadwork. For instance, our Todo App which has a high performance has only two main thread tasks. All of these tasks are critical scripts.
 
 Having a good cache policy can also help. Some assets like images can be cached on the client-side to reduce the number of web requests. For instance, our Todo app has 12 requests compared to our competitor’s 97 requests.
